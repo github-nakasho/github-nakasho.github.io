@@ -1,0 +1,71 @@
+I"�
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#ダイナモ波と-alpha2-ダイナモ" id="markdown-toc-ダイナモ波と-alpha2-ダイナモ">ダイナモ波と \(\alpha^2\) ダイナモ</a>    <ol>
+      <li><a href="#ダイナモ波" id="markdown-toc-ダイナモ波">ダイナモ波</a></li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="ダイナモ波と-alpha2-ダイナモ">ダイナモ波と \(\alpha^2\) ダイナモ</h1>
+
+<p>ここでは、\(\alpha \Omega\) ダイナモにより起こる波動現象について見てみましょう。
+また比較のために、\(\alpha^2\) ダイナモについても触れます。</p>
+
+<h2 id="ダイナモ波">ダイナモ波</h2>
+
+<p>\(\alpha\) 効果を含めた磁場の時間発展方程式は、次のようにまとめられるのでした。</p>
+
+\[\frac{\partial B_\varphi}{\partial t} 
+= R (\mathbf{B}_p \cdot \nabla) \frac{v_\varphi}{R} - R (\mathbf{v}_p \cdot \nabla) \frac{B_\varphi}{R} + \eta \left( \nabla^2 - \frac{1}{R^2} \right) B_\varphi \tag{1}\]
+
+\[\frac{\partial A_\varphi}{\partial t} 
+= - \frac{\mathbf{v}_p \cdot \nabla}{R} (R A_\varphi) + \eta \left( \nabla^2 - \frac{1}{R^2} \right) A_\varphi + \alpha B_\varphi \tag{2}\]
+
+<p>これらを用い、生成される磁場の振る舞いを調べることができます。
+簡単のために、ここでは式の線形近似を考えることにしましょう。
+また局所的な振る舞いのみに注目することにします。
+すなわち、下図のように座標系として局所的なデカルト座標を取り、曲率の効果を無視することにします (\(R \rightarrow \infty\) とすれば良いでしょう)。</p>
+
+<p><img src="/assets/images/mhd/dynamo_waves_01.png" alt="" /><br />
+局所的なデカルト座標の取り方。
+銀河円盤の場合と太陽の場合を示している。</p>
+
+<p>さらにポロイダル運動を無視 (\(v_x = v_z = 0\)) し、ガスの運動はトロイダル方向 \(v_y\) のみとします。
+そしてこの \(v_y\) は \(z\) のみの関数であると仮定します。</p>
+
+<p class="note">本来は、例えば銀河円盤では \(v_y\) (\(v_\varphi\)) は \(x\) (\(R\)) に依存しています。
+しかしここでは小さな領域を考え、その中では \(v_y\) は \(x\) に対して一定であると近似して考えています。</p>
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[1] <a href="https://doi.org/10.1017/S0022377819000539">Rincon, 2019, “Dynamo theories”</a><br />
+[2] <a href="https://doi.org/10.1146/annurev-astro-071221-052807">Brandenburg &amp; Ntormousi, 2023, “Galactic Dynamos”</a><br />
+[3] <a href="https://link.amazon/B00sd4tXP">Priest, “Solar Magnetohydrodynamics”</a><br />
+[4] <a href="https://link.amazon/B02l5xA77">Priest, “Magnetohydrodynamics of the Sun”</a><br />
+[5] <a href="https://link.amazon/B06J1skYa">桜井隆, 小島正宜, 小杉健郎, 柴田一成, “太陽”</a><br />
+[6] <a href="https://link.amazon/B00e7dDcc">柴田一成, 横山央明, 工藤哲洋, “宇宙電磁流体力学の基礎”</a><br />
+[7] <a href="https://link.amazon/B03DN6O3N">柴田一成, 福江純, 松元亮治, 嶺重慎, “活動する宇宙 -天体活動現象の物理-“</a></p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+:ET

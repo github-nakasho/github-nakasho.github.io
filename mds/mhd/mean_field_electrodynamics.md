@@ -67,7 +67,7 @@ $$
 
 ## 平均場電気力学
 
-先ほどは、経験的に係数 $$\alpha$$ を持つ項を導入しましたが、ここでは平均場の枠組みから、$$\alpha$$ の意味を説明してみましょう。
+先ほどは経験的に係数 $$\alpha$$ を持つ項を導入しましたが、ここでは平均場の枠組みから、$$\alpha$$ の意味を説明してみましょう。
 磁場と速度場とを、平均場部分 $$\langle \mathbf{B} \rangle, \langle \mathbf{v} \rangle$$ と、ゆらぎの部分 $$\mathbf{B}', \mathbf{v}'$$ とに分けましょう。
 すなわち
 
@@ -272,7 +272,7 @@ $$
 
 $$
 \frac{\partial \langle \mathbf{B}\rangle}{\partial t} 
-= \nabla \times (\langle \mathbf{v} \rangle + \langle \mathbf{B} \rangle + \alpha \langle \mathbf{B} \rangle) + (\eta + \eta_t) \nabla^2 \langle \mathbf{B} \rangle \tag{21}
+= \nabla \times (\langle \mathbf{v} \rangle \times \langle \mathbf{B} \rangle + \alpha \langle \mathbf{B} \rangle) + (\eta + \beta) \nabla^2 \langle \mathbf{B} \rangle \tag{21}
 $$
 
 のようになります。
@@ -303,6 +303,11 @@ $$\boldsymbol{\omega}' = \nabla \times \mathbf{v}'$$ は渦度ベクトルであ
 $$\epsilon_{j\ell k}$$ は 3 階の完全反対称テンソルであり、鏡映し (添字を 1 回だけ交換するような操作に対応) にすると 、符号が変わる擬テンソルです。
 乱流が鏡像対称なら、この相関はゼロとなり、$$\alpha$$ 効果も現れません。
 $$\alpha$$ 効果が出現するのは、先ほどの運動学的ヘリシティの説明図のように乱流がらせん的で、鏡像対称性が破られているとき、すなわち運動学的ヘリシティがゼロでないときだけとなります。
+
+$$\beta$$ は乱流による磁気拡散を表します。
+これはガスの乱流運動により、磁力線が乱流のスケールに細かく裁断され、それらの磁場を作る電流がジュール熱となって霧散するために磁場も消滅していくという物理過程を指します。
+この乱流拡散を考えることで、拡散できる距離のスケールを、プラズマ粒子のラーモア半径程度から乱流の平均自由行程程度にまで一気に拡大するすることができます。
+よって、従来のプラズマ粒子による散逸に比べ $$10^{10} \sim 10^{16}$$ 倍ほども散逸効率を上げることができます。
 
 ## 参考文献
 

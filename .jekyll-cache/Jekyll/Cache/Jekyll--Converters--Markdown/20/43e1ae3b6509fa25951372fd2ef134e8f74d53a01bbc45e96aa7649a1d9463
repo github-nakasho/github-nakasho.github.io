@@ -1,0 +1,237 @@
+I"�1
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#ダイナモ波と-alpha2-ダイナモ" id="markdown-toc-ダイナモ波と-alpha2-ダイナモ">ダイナモ波と \(\alpha^2\) ダイナモ</a>    <ol>
+      <li><a href="#ダイナモ波" id="markdown-toc-ダイナモ波">ダイナモ波</a>        <ol>
+          <li><a href="#分散関係式" id="markdown-toc-分散関係式">分散関係式</a></li>
+          <li><a href="#成長条件振動数と伝播方向周期" id="markdown-toc-成長条件振動数と伝播方向周期">成長条件・振動数と伝播方向・周期</a></li>
+          <li><a href="#太陽への適用" id="markdown-toc-太陽への適用">太陽への適用</a></li>
+        </ol>
+      </li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="ダイナモ波と-alpha2-ダイナモ">ダイナモ波と \(\alpha^2\) ダイナモ</h1>
+
+<p>ここでは、\(\alpha \Omega\) ダイナモにより起こる波動現象について見てみましょう。
+また比較のために、\(\alpha^2\) ダイナモについても触れます。</p>
+
+<h2 id="ダイナモ波">ダイナモ波</h2>
+
+<h3 id="分散関係式">分散関係式</h3>
+
+<p><a href="/mhd/mean_field_electrodynamics#平均場電気力学">\(\alpha\) 効果を含めた磁場の時間発展方程式 (ダイナモ方程式)</a> は、次のようにまとめられるのでした。</p>
+
+\[\frac{\partial B_\varphi}{\partial t} 
+= R (\mathbf{B}_p \cdot \nabla) \frac{v_\varphi}{R} - R (\mathbf{v}_p \cdot \nabla) \frac{B_\varphi}{R} + \eta \left( \nabla^2 - \frac{1}{R^2} \right) B_\varphi \tag{1}\]
+
+\[\frac{\partial A_\varphi}{\partial t} 
+= - \frac{\mathbf{v}_p \cdot \nabla}{R} (R A_\varphi) + \eta \left( \nabla^2 - \frac{1}{R^2} \right) A_\varphi + \alpha B_\varphi \tag{2}\]
+
+<p>これらを用い、生成される磁場の振る舞いを調べることができます。
+簡単のために、ここでは式の線形近似を考えることにしましょう。
+また局所的な振る舞いのみに注目することにします。
+すなわち、下図のように座標系として局所的なデカルト座標を取り、曲率の効果を無視することにします (\(R \rightarrow \infty\) とすれば良いでしょう)。</p>
+
+<p><img src="/assets/images/mhd/dynamo_waves_01.png" alt="" /><br />
+局所的なデカルト座標の取り方。
+銀河円盤の場合と太陽の場合を示している。</p>
+
+<p>さらにポロイダル運動を無視 (\(v_x = v_z = 0\)) し、ガスの運動はトロイダル方向 \(v_y\) のみとします。
+そしてこの \(v_y\) は \(z\) のみの関数であると仮定します。</p>
+
+<p class="note">本来は、例えば銀河円盤では \(v_y\) (\(v_\varphi\)) は \(x\) (\(R\)) に依存しています。
+しかしここでは小さな領域を考え、その中では \(v_y\) は \(x\) に対して一定であると近似して考えています。</p>
+
+<p>そして磁場は、局所的には \(y\) に依存せず</p>
+
+\[\mathbf{B} (x, z)
+= \left( \frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}, \frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}, \frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y} \right) 
+= \left( - \frac{\partial A_y}{\partial z}, B_y, \frac{\partial A_y}{\partial x} \right) \tag{3}\]
+
+<p>のように書けるとすると、(1) 式は</p>
+
+\[\frac{\partial B_y}{\partial t} 
+= B_z \frac{d v_y}{d z} + \eta \nabla^2 B_y \ \Longrightarrow \ 
+\left( \frac{\partial}{\partial t} - \eta \nabla^2 \right) B_y 
+= \frac{dv_y}{dz} \frac{\partial A_y}{\partial x} \tag{4}\]
+
+<p>のようになります。
+同様に (2) 式は</p>
+
+\[\frac{\partial A_y}{\partial t} 
+= \eta \nabla^2 A_y + \alpha B_y \ \Longrightarrow \ 
+\left( \frac{\partial}{\partial t} - \eta \nabla^2 \right) A_y 
+= \alpha B_y \tag{5}\]
+
+<p>となります。
+\(\frac{dv_y}{dz}\) が定数のとき、これらの式は線形となり、解くことができます。
+その場合の解を</p>
+
+\[A_y 
+= \tilde{A} \exp \{i\omega t + i (k_x x + k_z z)\}, \quad 
+B_y 
+= \tilde{B} \exp \{i\omega t + i (k_x x + k_z z)\} \tag{6}\]
+
+<p>の形で探すことにしましょう。
+ここで \(\tilde{A}, \tilde{B}\) はそれぞれ、\(A_y, B_y\) の振幅であり、定数とします。
+すると演算子は、\(\frac{\partial}{\partial t} \rightarrow -i\omega, \frac{\partial}{\partial x} \rightarrow ik_x, \nabla^2 \rightarrow -k^2 \ (k^2 = k_x^2 + k_z^2)\) に置き換わります。
+すると (4), (5) 式は</p>
+
+\[(-i\omega + \eta k^2) \tilde{B} 
+= ik_x \frac{dv_y}{dz} \tilde{A}, \quad
+(-i\omega + \eta k^2) \tilde{A} 
+= \alpha \tilde{B} \tag{7}\]
+
+<p>(6), (7) 式の辺々を掛け合わせ、両辺を \(\tilde{A} \tilde{B}\) で割ることで</p>
+
+\[(-i\omega + \eta k^2)^2 
+= -(\omega + i \eta k^2)^2 
+= i\alpha k_x \frac{dv_y}{dz} 
+= 2 i \eta^2 k^4 N_\mathrm{D}, \quad \left( N_\mathrm{D} \equiv \frac{\alpha k_x}{2\eta^2 k^4} \frac{dv_y}{dz} \right) \tag{8}\]
+
+<p>となります。
+ここで \(N_\mathrm{D}\) は、ダイナモ数と呼ばれるもので、\(\alpha\) 効果による磁場増幅と磁気拡散との効果の比を表しています。
+この式を解くと</p>
+
+\[\omega 
+= - i \eta k^2 \pm \sqrt{-2i \eta^2 k^4 N_\mathrm{D}} \tag{9}\]
+
+<p>となります。
+\(N_\mathrm{D}\) の符号で、場合分けを行いましょう。</p>
+
+<p>(i). \(N_\mathrm{D} &gt; 0\) のとき</p>
+
+<p>\((1 - i)^2 = -2i\) より</p>
+
+\[\omega 
+= -i\eta k^2 \pm (1-i) \eta k^2 \sqrt{\vert N_\mathrm{D} \vert} \tag{10}\]
+
+<p>のようになります。
+\(\pm\) において、プラス符号は虚部が \(-\eta k^2 (1 + \sqrt{\vert N_\mathrm{D} \vert})&lt; 0\)  のように常に負となります。
+これは減衰する解であるため、ここではマイナス符号についてのみ考えることにしましょう。</p>
+
+\[\omega 
+= \eta k^2 \left\{ - \sqrt{\vert N_\mathrm{D} \vert} + i \left( \sqrt{\vert N_\mathrm{D} \vert} -1 \right) \right\} \tag{11}\]
+
+<p>のようになります。</p>
+
+<p>(ii). \(N_\mathrm{D} &lt; 0\) のとき</p>
+
+<p>平方根の中身は \(2i \eta^2 k^4 \vert N_\mathrm{D} \vert\) となります。
+そして \((1 + i)^2 = 2i\) より</p>
+
+\[\omega 
+= -i \eta k^2 \pm (1 + i) \eta k^2 \sqrt{\vert N_\mathrm{D} \vert} \tag{12}\]
+
+<p>となります。
+このとき、マイナス符号は減衰する解を表すため、プラス符号のみ考えることにすると</p>
+
+\[\omega 
+= \eta k^2 \left\{ + \sqrt{\vert N_\mathrm{D} \vert} + i \left( \sqrt{\vert N_\mathrm{D} \vert} -1 \right) \right\} \tag{13}\]
+
+<p>のようになります。
+(11), (13) 式をまとめて</p>
+
+\[\omega 
+= \eta k^2 \left\{ \mp \sqrt{\vert N_\mathrm{D} \vert} + i \left( \sqrt{\vert N_\mathrm{D} \vert} -1\right)\right\} \tag{14}\]
+
+<p>ここで新たに現れた \(\mp\) は、\(N_\mathrm{D} &gt; 0\) のときマイナス、\(N_\mathrm{D} &lt; 0\) のときプラスです。
+\(\vert N_\mathrm{D} \vert = 1\) のとき、虚部がゼロとなり、一定振幅で伝播する振動解となります。
+もし \(\alpha = 0\) の場合 (\(\alpha\) 効果が効かない極限)、\(N_\mathrm{D} = 0\) となります。
+このとき、(14) 式から \(\omega\) の虚部が負であるため、波動が減衰することがわかります。
+このように、ダイナモ機構を通じて磁場中を伝わる波を、ダイナモ波と呼びます。</p>
+
+<h3 id="成長条件振動数と伝播方向周期">成長条件・振動数と伝播方向・周期</h3>
+
+<p>(14) 式を見れば分かるように、\(\omega\) には虚部が存在します。
+すなわち、ダイナモ波はある条件を満たすとき、その振幅を大きく成長させることができます。
+成長率は</p>
+
+\[\gamma 
+= \mathrm{Im} (\omega) 
+= \eta k^2 (\sqrt{\vert N_\mathrm{D}\vert} - 1) \tag{15}\]
+
+<p>です。
+これが ゼロ より大きければ、時間とともに振幅が増大していくため、\(\vert N_\mathrm{D} \vert &gt; 1\) のとき磁場は増幅します。
+また、ダイナモ波の振動数は</p>
+
+\[\mathrm{Re}(\omega) 
+= \mp \eta k^2 \sqrt{\vert N_\mathrm{D} \vert}
+= \mp \sqrt{\frac{1}{2} \left\vert \alpha k_x \frac{dv_y}{dz}\right\vert} \tag{16}\]
+
+<p>となります。<br />
+\(x\) 方向に伝播するダイナモ波について考えましょう。
+位相速度は</p>
+
+\[v_\mathrm{ph} 
+= \frac{\mathrm{Re}(\omega)}{k_x} 
+= \mp \frac{\eta k^2 \sqrt{\vert N_\mathrm{D} \vert}}{k_x} \tag{17}\]
+
+<p>のようになります。
+\(N_\mathrm{D}\) の符号により、伝播方向が変化することがわかります。
+\(k_x &gt; 0\) の場合を考えましょう。
+すると</p>
+
+<ul>
+  <li>\(N_\mathrm{D} &gt; 0\) ならば \(v_\mathrm{ph} &lt; 0\) となり、ダイナモ波は \(x &lt; 0\) 方向に進行する</li>
+  <li>\(N_\mathrm{D} &lt; 0\) ならば \(v_\mathrm{ph} &gt; 0\) となり、ダイナモ波は \(x &gt; 0\) 方向に進行する</li>
+</ul>
+
+<p>またダイナモ波の周期は</p>
+
+\[P 
+= \frac{2\pi}{\mathrm{Re} (\omega)} 
+= \frac{2\pi}{\eta k^2 \sqrt{\vert N_\mathrm{D} \vert}} \tag{18}\]
+
+<p>のように書かれます。</p>
+
+<h3 id="太陽への適用">太陽への適用</h3>
+
+<p>太陽面上に現れる黒点数は、約 11 年周期で増減を繰り返していることが判明しています。
+黒点の出現緯度は、11 年周期の中で変わっていくことも知られています。
+11 年周期の初期はやや高緯度に出現し、時間が経つに従って赤道に移動していきます。
+横軸に時間、縦軸に黒点の出現緯度をとると、蝶々のような形を描くことから、これを蝶形図 (butterfly diagram) と呼びます。</p>
+
+<p><img src="/assets/images/mhd/dynamo_waves_02.png" alt="" /><br />
+蝶形図。</p>
+
+<p>黒点 (磁場) の緯度分布の時間変化からわかるように、期待されるのは赤道に向かって伝わる波動です。
+北半球では \(x &gt; 0\) 方向に伝わる波動であるため、\(N_\mathrm{D} &lt; 0\) すなわち \(\alpha \frac{dv_y}{dz} &lt; 0\) でなければなりません。
+<a href="/mhd/mean_field_electrodynamics">\(\alpha\) 効果の説明から、北半球では \(\alpha &gt; 0\)</a> であるため、\(\frac{dv_y}{dz} &lt; 0\)、すなわち \(\frac{d\Omega}{dr} &lt;0\) が期待されます (ここで \(r\) は、太陽中心を原点とした時の 3 次元曲座標の動径方向座標)。
+南半球では逆に、黒点は \(x &lt; 0\) 方向に移動しているため、\(N_\mathrm{D} &gt; 0\) すなわち \(\alpha \frac{dv_y}{dz} &gt; 0\) と考えられます。
+<a href="/mhd/mean_field_electrodynamics">南半球では \(\alpha &lt; 0\)</a> であるため、やはり \(\frac{dv_y}{dz} &lt; 0\)、すなわち \(\frac{d\Omega}{dr} &lt;0\) が期待されます。</p>
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[1] <a href="https://doi.org/10.1017/S0022377819000539">Rincon, 2019, “Dynamo theories”</a><br />
+[2] <a href="https://doi.org/10.1146/annurev-astro-071221-052807">Brandenburg &amp; Ntormousi, 2023, “Galactic Dynamos”</a><br />
+[3] <a href="https://link.amazon/B00sd4tXP">Priest, “Solar Magnetohydrodynamics”</a><br />
+[4] <a href="https://link.amazon/B02l5xA77">Priest, “Magnetohydrodynamics of the Sun”</a><br />
+[5] <a href="https://link.amazon/B06J1skYa">桜井隆, 小島正宜, 小杉健郎, 柴田一成, “太陽”</a><br />
+[6] <a href="https://link.amazon/B00e7dDcc">柴田一成, 横山央明, 工藤哲洋, “宇宙電磁流体力学の基礎”</a><br />
+[7] <a href="https://link.amazon/B03DN6O3N">柴田一成, 福江純, 松元亮治, 嶺重慎, “活動する宇宙 -天体活動現象の物理-“</a></p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+:ET

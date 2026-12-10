@@ -283,7 +283,7 @@ $$
 これを分極ドリフト (polarization drift)と呼びます。
 分母にサイクロトロン振動数$$\omega_c$$が入っていることから分かるように、主にイオンについてのドリフトであることがわかります。
 したがって、磁場に垂直な電場の大きさが時間的にゆっくりと変化するときは、その電場方向に正味の電流が発生します。
-分極ドリフトは、アルヴェーン波などの磁気流体波の伝搬を、イオン運動を通して支えます。
+分極ドリフトは、アルヴェーン波などの磁気流体波の伝搬を、イオン運動を通して支えます (詳しくは[補遺 A](/plasma/charge_motion#補遺-a-分極ドリフトとアルヴェーン波の関係)をご覧ください)。
 それだけでなく、波動を介しての磁場を横切る方向の異常イオン拡散などに重要な働きをしています。
 
 {% include adsense.html %}
@@ -539,6 +539,47 @@ $$
 磁場勾配ドリフト(28)式において$$\nabla \rightarrow ik$$のように置き換えると、磁場勾配ドリフトは$$k$$に比例することがわかります。
 それに比べ、(42)式の修正項は$$k^2$$に比例することから、この効果は$$k$$が比較的大きい(電場変化を表す長さが比較的短い)場合に重要となります。
 このことからドリフト不安定性は、微視的不安定性と呼ばれるものに分類されます。
+
+## 補遺 A: [分極ドリフト](/plasma/charge_motion#分極ドリフト)と[アルヴェーン波](/mhd/alfven_wave)の関係
+
+[磁気流体中を伝播する波動であるアルヴェーン波](/mhd/alfven_wave)を担う電流が、[分極ドリフト](/plasma/charge_motion#分極ドリフト)により担われていることを示しましょう。
+分極ドリフトは、(22) 式の分母のサイクロトロン周波数 $$\omega_c$$ は、イオンと電子とで符号が反対です。
+よって、ゆっくり変動する電場が加わると、イオンと電子は反対方向に運動し、電流を成します。
+よって、分極ドリフトが作る分極電流は
+
+$$
+\mathbf{j}_\mathrm{p} 
+= en (\mathbf{v}_\mathrm{pi} - \mathbf{v}_\mathrm{pe}) 
+= \frac{c^2 n (m_\mathrm{i} + m_\mathrm{e})}{B_0^2} \frac{\partial \mathbf{E}_\perp}{\partial t} \tag{A.1}
+$$
+
+のように書くことができます。
+分極電流を、アンペールの法則に代入すると
+
+$$
+\nabla \times \mathbf{B} 
+= \frac{4\pi}{c} \mathbf{j}_\mathrm{p} 
+= \frac{4\pi c n (m_\mathrm{i} + m_\mathrm{e})}{B_0^2} 
+= \frac{c}{v_A^2} \frac{\partial \mathbf{E}_\perp}{\partial t} \tag{A.2}
+$$
+
+のようになります。
+途中、[アルヴェーン速度 $$v_A = \frac{B_0}{\sqrt{4\pi \rho}} = \frac{B_0}{\sqrt{4\pi n (m_\mathrm{i} + m_\mathrm{e})}}$$](/mhd/alfven_wave) を用いました。
+さらにファラデーの法則を用い、電場を消去すると
+
+$$
+\begin{align}
+\frac{\partial^2 \mathbf{B}}{\partial t^2} 
+&= - c \nabla \times \left( \frac{\partial \mathbf{E}}{\partial t}\right) 
+= - v_A^2 \nabla \times (\nabla \times \mathbf{B}) 
+= - v_A^2 \left\{ \nabla (\nabla \cdot \mathbf{B}) - \nabla^2 \mathbf{B}\right\} \notag \\
+&= v_A^2 \nabla^2 \mathbf{B} \tag{A.3}
+\end{align}
+$$
+
+を得ます。
+これは波動方程式であり、磁場の時間変化が[アルヴェーン速度 $$v_A$$](/mhd/alfven_wave) で伝播していくことを表しています。
+このことから、分極ドリフトにより、[アルヴェーン波](/mhd/alfven_wave)を維持する電流が作られていることがわかります。
 
 ## 参考文献
 

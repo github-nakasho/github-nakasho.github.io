@@ -1,0 +1,324 @@
+I"�E
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#発散クリーニング" id="markdown-toc-発散クリーニング">発散クリーニング</a>    <ol>
+      <li><a href="#原理" id="markdown-toc-原理">原理</a>        <ol>
+          <li><a href="#mathcald--0-の場合" id="markdown-toc-mathcald--0-の場合">\(\mathcal{D} = 0\) の場合</a></li>
+          <li><a href="#mathcald--1c_p2-の場合" id="markdown-toc-mathcald--1c_p2-の場合">\(\mathcal{D} = 1/c_p^2\) の場合</a></li>
+          <li><a href="#mathcald--frac1c_h2-fracpartialpartial-t-の場合" id="markdown-toc-mathcald--frac1c_h2-fracpartialpartial-t-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t}\) の場合</a></li>
+          <li><a href="#mathcald--frac1c_h2-fracpartialpartial-t--frac1c_p2-の場合" id="markdown-toc-mathcald--frac1c_h2-fracpartialpartial-t--frac1c_p2-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t} + \frac{1}{c_p^2}\) の場合</a></li>
+          <li><a href="#折衷案の採用" id="markdown-toc-折衷案の採用">折衷案の採用</a></li>
+        </ol>
+      </li>
+      <li><a href="#数値計算への実装" id="markdown-toc-数値計算への実装">数値計算への実装</a>        <ol>
+          <li><a href="#流束計算" id="markdown-toc-流束計算">流束計算</a></li>
+          <li><a href="#源泉項の取り扱い" id="markdown-toc-源泉項の取り扱い">源泉項の取り扱い</a></li>
+          <li><a href="#c_h-c_p-の取り扱い" id="markdown-toc-c_h-c_p-の取り扱い">\(c_h, c_p\) の取り扱い</a></li>
+        </ol>
+      </li>
+      <li><a href="#発散クリーニングの限界" id="markdown-toc-発散クリーニングの限界">発散クリーニングの限界</a></li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="発散クリーニング">発散クリーニング</h1>
+
+<p>MHD 方程式では、磁場の発散はゼロ \((\nabla \cdot \mathbf{B} = 0)\) であると仮定しています。
+これはマクスウェル方程式からの要請ですが、数値計算を行っていると、この仮定が数値的に満たされなくなることがあります。
+ここでは、磁場の発散の対策として <a href="">Dedner et al. (2002)</a> で提案された、双曲型の発散クリーニング (hyperbolic divergence cleaning) についてまとめています。</p>
+
+<h2 id="原理">原理</h2>
+
+<p>理想的な MHD の場合、運動方程式は次のように書かれるのでした。</p>
+
+\[\frac{\partial}{\partial t} (\rho \mathbf{v}) + \nabla \cdot \left\{ \rho \mathbf{v} \mathbf{v} - \frac{1}{4\pi} \mathbf{B} \mathbf{B} + \left(P + \frac{B^2}{8\pi}\right) \mathbf{I} \right\} 
+= \mathbf{F} \tag{1}\]
+
+<p>\(\{\cdots \}\) の第二項の部分において</p>
+
+\[\nabla \cdot (\mathbf{B} \mathbf{B}) 
+= (\mathbf{B} \cdot \nabla) \mathbf{B} + (\nabla \cdot \mathbf{B}) \mathbf{B} \tag{2}\]
+
+<p>のように変形することができます。
+(2) 式の第一項は磁気張力を表します。
+マクスウェル方程式から、\(\nabla \cdot \mathbf{B} = 0\) から第二項はゼロとなる必要があります。
+しかし、数値計算を進めていくにつれて誤差が降り積り、\(\nabla \cdot \mathbf{B} \neq 0\) となると、磁場に沿った非物理的な力 \((\nabla \cdot \mathbf{B}) \mathbf{B}\) が発生することがわかります。
+磁気流体要素が不用意に磁力線方向に加速されてしまうため、負の密度や負の圧力が発生する原因となり、計算が停止する恐れがあります。<br />
+そこで、<a href="">Dedner et al. (2002)</a> では拘束条件 \(\nabla \cdot \mathbf{B} = 0\) を、一般化されたラグランジュ未定乗数 \(\psi\) を用いて時間発展方程式に結合させることを考案しました。
+具体的には、誘導方程式と拘束条件を、次のように書き換えます。</p>
+
+\[\frac{\partial \mathbf{B}}{\partial t} + \nabla \times (\mathbf{v} \times \mathbf{B}) + \nabla \psi 
+= \mathbf{0} \tag{3}\]
+
+\[\mathcal{D}(\psi) + \nabla \cdot \mathbf{B} 
+= 0 \tag{4}\]
+
+<p>ここで \(\mathcal{D}\) は、任意の線形微分演算子です。
+(3) 式の両辺の発散を取ると、\(\frac{\partial}{\partial t}\) と \(\nabla\) が可換であることを用いて</p>
+
+\[\frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) + \nabla^2 \psi 
+= 0 \tag{5}\]
+
+<p>を得ます。
+この両辺に線形微分演算子 \(\mathcal{D}\) を作用させれば</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\nabla \cdot \mathbf{B}) + \nabla^2 \mathcal{D} (\psi) 
+= 0 \tag{6}\]
+
+<p>も得ることができます。
+さらに (4) 式の両辺を時間偏微分すれば</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\psi) 
++ \frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) 
+= 0 \tag{7}\]
+
+<p>となり、(4) 式の両辺に \(\nabla^2\) を作用させれば</p>
+
+\[\nabla^2 \mathcal{D} (\psi) + \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{8}\]
+
+<p>となります。
+(6), (8) 式より</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{9}\]
+
+<p>さらに、(5), (7) 式より</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\psi) - \nabla^2 \psi 
+= 0 \tag{10}\]
+
+<p>とわかります。
+(9), (10) 式を比較すると、\(\psi\) と \(\nabla \cdot \mathbf{B}\) は、任意の \(\mathcal{D}\) に対して、同じ方程式を満たすことがわかります。
+よって、\(\psi = a \nabla \cdot \mathbf{B} \ (a: 適当な定数)\) のように書くことができ、\(\psi\) を通して \(\nabla \cdot \mathbf{B}\) をコントロールすることができることがわかります。</p>
+
+<h3 id="mathcald--0-の場合">\(\mathcal{D} = 0\) の場合</h3>
+
+<p>以降では、様々な形の \(\mathcal{D}\) について、個別に見ていきましょう。
+(9) 式から、\(\nabla \cdot \mathbf{B}\) は</p>
+
+\[\nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{11}\]
+
+<p>のように、磁場の発散が楕円型の方程式を満たすことがわかります。
+これはプロジェクション法と等価なものです。</p>
+
+<h3 id="mathcald--1c_p2-の場合">\(\mathcal{D} = 1/c_p^2\) の場合</h3>
+
+<p>この場合、(9) 式は</p>
+
+\[\frac{1}{c_p^2} \frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{12}\]
+
+<p>のように、放物型の方程式となります。
+これは拡散方程式であり、\(\nabla \cdot \mathbf{B}\) は拡散しつつ、減衰することがわかります。
+このとき、\(c_p^2\) が拡散係数を表します。</p>
+
+<h3 id="mathcald--frac1c_h2-fracpartialpartial-t-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t}\) の場合</h3>
+
+<p>この場合、(9) 式は</p>
+
+\[\frac{1}{c_h^2} \frac{\partial^2}{\partial t^2} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{13}\]
+
+<p>のように、双曲型の方程式となります。
+これは波動方程式であり、\(\nabla \cdot \mathbf{B}\) の誤差は、減衰することなく速度 \(c_h\) で空間を伝播していきます。
+ここで、\(c_h\) が伝播速度となります。</p>
+
+<h3 id="mathcald--frac1c_h2-fracpartialpartial-t--frac1c_p2-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t} + \frac{1}{c_p^2}\) の場合</h3>
+
+<p>これは上述の 2 つの考えを混合させたものです。
+このとき、(9) 式は</p>
+
+\[\frac{1}{c_h^2} \frac{\partial^2}{\partial t^2} (\nabla \cdot \mathbf{B}) + \frac{1}{c_p^2} \frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{14}\]
+
+<p>のようになります。
+この場合、\(\nabla \cdot \mathbf{B}\) は、空間中を伝播しつつ、減衰していくような解となります。
+純粋な双曲型 (13) 式の場合、停留点 (流体の速度が \(v = 0\) となる領域) での \(\nabla \cdot \mathbf{B}\) 誤差がその領域にとどまり、消えることがありません。
+逆に、純粋な放物型 (12) 式の場合、局所的に拡散はしますが、伝播することがないため、やはり \(\nabla \cdot \mathbf{B}\) 誤差が特定の領域にとどまり続ける可能性があります (下図参照)。</p>
+
+<p><img src="/assets/images/simulation/divergence_cleaning_01.png" alt="" /><br />
+放物型の場合。\(\nabla \cdot \mathbf{B}\) 誤差が他の領域から拡散してきた結果、その中間地点での誤差が大きくなり、計算が破綻する可能性がある。</p>
+
+<h3 id="折衷案の採用">折衷案の採用</h3>
+
+<p>よって、<a href="">Dedner et al. (2002)</a> では、\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t} + \frac{1}{c_p^2}\) を採用することを提案しました。
+これを (4) 式に用いると</p>
+
+\[\frac{\partial \psi}{\partial t} + c_h^2 \nabla \cdot \mathbf{B} 
+= - \frac{c_h^2}{c_p^2} \psi \tag{15}\]
+
+<p>となります。
+そして (10) 式に用いれば</p>
+
+\[\frac{\partial^2 \psi}{\partial t^2} + \frac{c_h^2}{c_p^2} \frac{\partial \psi}{\partial t} - c_h^2 \nabla^2 \psi 
+= 0 \tag{16}\]
+
+<p>のように、\(\psi\) が電信方程式 (telegrapher’s equation) に従うことがわかります。
+\(c_h\) が伝播速度、\(c_p^2\) が拡散係数を表し、\(c_h^2 / c_p^2\) は減衰率となります。
+この方程式を実装すれば、\(\psi \propto \nabla \cdot \mathbf{B}\) は、その生成点から等方的に広がりながら減衰していきます。</p>
+
+<h2 id="数値計算への実装">数値計算への実装</h2>
+
+<h3 id="流束計算">流束計算</h3>
+
+<p>簡単のため, \(x\) 方向の 1 次元のみを考えることにしましょう。
+修正された誘導方程式 (3) 式は、保存系では</p>
+
+\[\frac{\partial \mathbf{B}}{\partial t} + \nabla \cdot (\mathbf{v} \mathbf{B} - \mathbf{B} \mathbf{v} + \psi \mathbf{I}) 
+= \mathbf{0} \tag{17}\]
+
+<p>のように書くことができます。
+全ての物理量が \(x, t\) のみに依存すると考えると、\(B_x\) 成分のフラックスは \(\psi\) のみで書かれます。
+すなわち、\(B_x\) の時間発展は</p>
+
+\[\frac{\partial B_x}{\partial t} + \frac{\partial \psi}{\partial x} 
+= 0 \tag{18}\]
+
+<p>のようになります。
+さらに (15) 式から、\(y, z\) の微分をゼロとして</p>
+
+\[\frac{\partial \psi}{\partial t} + c_h^2 \frac{\partial B_x}{\partial x} 
+= - \frac{c_h^2}{c_p^2} \psi \tag{19}\]
+
+<p>のように、\(\psi\) の時間発展を決める方程式を書くことができます。
+これら 2 つの方程式には、\(\rho, \mathbf{v}, B_y, B_z, E\) などのその他の物理量が現れません。
+これら 2 式は、\((B_x, \psi)\) だけの閉じた方程式であることがわかります。
+右辺の源泉項を省略し、さらに \(c_h\) も空間において一様な値を取るとしましょう。
+するとこれらは、次の形にまとめることができます。</p>
+
+\[\frac{\partial}{\partial t} \left( \begin{array}{c}
+B_x \\
+\psi
+\end{array} \right) + \frac{\partial}{\partial x} \left( \begin{array}{c} 
+\psi \\
+c_h^2 B_x
+\end{array}\right)
+= \mathbf{0} \tag{20}\]
+
+<p>このように書くと、保存変数は \(\mathbf{U}_D = (B_x, \psi)^\top\) であり、フラックスは \(\mathbf{F}_D = (\psi, c_h^2 B_x)^\top\) であることがわかります。
+ヤコビアンは</p>
+
+\[A 
+= \frac{\partial \mathbf{F}_D}{\partial \mathbf{U}_D} 
+= \left( \begin{array}{cc}
+0 &amp; 1 \\
+c_h^2 &amp; 0 
+\end{array} \right) \tag{21}\]
+
+<p>です。
+この行列の固有値を \(\lambda\) とおくと</p>
+
+\[\mathrm{det} (A - \lambda I) 
+= \mathrm{det} \left( \begin{array}{cc} 
+-\lambda &amp; 1 \\
+c_h^2 &amp; - \lambda
+\end{array} \right) 
+= \lambda^2 - c_h^2 
+= 0 \ \Longrightarrow \ 
+\lambda_\pm 
+= \pm c_h \tag{22}\]
+
+<p>のようになります。
+そしてこの行列の左固有ベクトル \(\boldsymbol{\ell} = (\ell_1, \ell_2)\) は</p>
+
+\[\boldsymbol{\ell} A 
+= (\ell_1, \ell_2) \left( \begin{array}{cc}
+0 &amp; 1 \\
+c_h^2 &amp; 0 
+\end{array} \right) 
+= (\ell_2 c_h^2, \ell_1) 
+= \lambda_\pm (\ell_1, \ell_2) \tag{23}\]
+
+<p>として求めることができます。
+第 2 成分から \(\ell_1 = \lambda_\pm \ell_2\) ですが、\(\ell_2 = 1\) のように規格化すれば、\(\boldsymbol{\ell}_\pm = (\pm c_h, 1)\) のように求めることができます。
+ここで \(\boldsymbol{\ell}_\pm\) は、固有値 \(\lambda_\pm = \pm c_h\) に対応する左固有ベクトルです。
+これらより、特性変数が</p>
+
+\[w_+ 
+= c_h B_x + \psi, \quad w_- 
+= - c_h B_x + \psi \tag{24}\]
+
+<p>となります。
+ここで \(w_\pm\) はそれぞれ、\(\lambda_\pm\) に対応する特性変数です。
+(24) 式を逆に解くことで</p>
+
+\[B_x 
+= \frac{w_+ - w_-}{2c_h}, \quad \psi 
+= \frac{w_+ + w_-}{2} \tag{25}\]
+
+<p>と計算することができます。
+\(w_+\) は \(\lambda_+ = c_h\) に対応する特性変数であることから、流束を定義する面を挟んで \(x &lt; 0\) 側から \(x&gt;0\) 側に流れる量であることがわかります。
+逆に \(w_-\) は \(\lambda_- = -c_h\) に対応する特性変数であるため、\(x&gt;0\) 側から \(x&lt;0\) 側に流れる量を表します。
+<a href="/simulation/hlld">HLLD 法</a>などのリーマン解法計算に用いられる左側 (L) と右側 (R) の物理量に対応させて書くことで、境界面上 \((i+1/2)\) での状態を導くことができます。</p>
+
+\[B_{x, i+1/2}
+= \frac{(\psi_\mathrm{L} + c_h B_{x, \mathrm{L}}) - (\psi_\mathrm{R} + c_h B_{x, \mathrm{R}})}{2 c_h} 
+= \frac{1}{2} (B_{x, \mathrm{L}} + B_{x, \mathrm{R}}) - \frac{1}{2c_h} (\psi_\mathrm{R} - \psi_\mathrm{L}) \tag{26}\]
+
+\[\psi_{i+1/2}
+= \frac{(\psi_\mathrm{L} + c_h B_{x, \mathrm{L}}) + (\psi_\mathrm{R} + c_h B_{x, \mathrm{R}})}{2} 
+= \frac{1}{2} (\psi_\mathrm{L} + \psi_\mathrm{R}) - \frac{c_h}{2} (B_{x, \mathrm{R}} - B_{x, \mathrm{L}}) \tag{27}\]
+
+<p>これらを用いて、フラックを \(F_{B_x} = \psi_{i+1/2}, F_\psi = c_h^2 B_{x, i+1/2}\) とすることで、拡張された MHD 方程式の計算を行うことができます。
+残りの部分に関しては、<a href="/simulation/hlld">HLLD 法</a>などの既存の解法をそのまま使うことができます。
+既存のコードにほとんど手を入れることなく、実装する簡単さもあり、この手法は現在も多く利用されています。</p>
+
+<h3 id="源泉項の取り扱い">源泉項の取り扱い</h3>
+
+<p>ここまで、(19) 式の源泉項については無視してきましたが、逆に今度は空間微分の方を無視してみましょう。
+すると</p>
+
+\[\frac{\partial \psi}{\partial t} 
+= - \frac{c_h^2}{c_p^2} \psi \tag{28}\]
+
+<p>のようになります。
+\(c_h^2 / c_p^2\) が時間に依存せず一定であるとすると、この解は \(\psi \propto \exp \left\{ - (c_h^2 / c_p^2) t \right\}\) のように、時間と共に減衰する解となります。
+先ほどのフラックスと合わせて、この源泉項による効果の部分を分けて計算する演算子分割法 (operator splitting) により、発散クリーニングを実装します。</p>
+
+<h3 id="c_h-c_p-の取り扱い">\(c_h, c_p\) の取り扱い</h3>
+
+<p>まずは、\(c_h\) の決め方についてです。
+慣習的には、追加の時間ステップ制約が生じないような、最大値を取ります。
+CFL 条件による定数を \(C_\mathrm{CFL} \in [0, 1]\) とすると</p>
+
+\[c_h 
+= \frac{C_\mathrm{CFL} \Delta x_\mathrm{min}}{\Delta t} \tag{29}\]
+
+<p>のように計算を行います。
+\(c_p\) については、移流と減衰の効果の比を \(c_r = c_p^2 / c_h\) として、この \(c_r\) に適当な値を入れることにします。
+Dedner et al. (2002) では、\(c_r = 0.18\) という値が推奨されています。
+しかし論文では、計算結果は \(c_r\) の値には鈍感であるとも主張しています。
+(28) 式から \(\psi \propto \exp \left\{ - (c_h^2 / c_p^2) \Delta t \right\}\) とするとき、\(c_h^2 / c_p^2 = c_h / c_r\) は時間に対して一定であると仮定しています。
+しかし、\(c_r\) を適当なパラメータとして一定としても、(29) 式のように計算される \(c_h\) は \(\Delta t\) に依存しており、時間に対して一定ではありません。
+この不整合が、\(\nabla \cdot \mathbf{B}\) 誤差の蓄積を生み出すとも言われています。</p>
+
+<h2 id="発散クリーニングの限界">発散クリーニングの限界</h2>
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[] <a href="">Dedner et al., 2002, “Hyperbolic Divergence Cleaning for the MHD Equations”</a></p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+:ET

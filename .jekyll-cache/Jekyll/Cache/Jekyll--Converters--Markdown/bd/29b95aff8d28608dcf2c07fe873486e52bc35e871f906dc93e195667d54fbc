@@ -1,0 +1,157 @@
+I"#"
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#発散クリーニング" id="markdown-toc-発散クリーニング">発散クリーニング</a>    <ol>
+      <li><a href="#原理" id="markdown-toc-原理">原理</a>        <ol>
+          <li><a href="#mathcald--0-の場合" id="markdown-toc-mathcald--0-の場合">\(\mathcal{D} = 0\) の場合</a></li>
+          <li><a href="#mathcald--1c_p2-の場合" id="markdown-toc-mathcald--1c_p2-の場合">\(\mathcal{D} = 1/c_p^2\) の場合</a></li>
+          <li><a href="#mathcald--frac1c_h2-fracpartialpartial-t-の場合" id="markdown-toc-mathcald--frac1c_h2-fracpartialpartial-t-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t}\) の場合</a></li>
+          <li><a href="#mathcald--frac1c_h2-fracpartialpartial-t--frac1c_p2-の場合" id="markdown-toc-mathcald--frac1c_h2-fracpartialpartial-t--frac1c_p2-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t} + \frac{1}{c_p^2}\) の場合</a></li>
+        </ol>
+      </li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="発散クリーニング">発散クリーニング</h1>
+
+<p>MHD 方程式では、磁場の発散はゼロ \((\nabla \cdot \mathbf{B} = 0)\) であると仮定しています。
+これはマクスウェル方程式からの要請ですが、数値計算を行っていると、この仮定が数値的に満たされなくなることがあります。
+ここでは、磁場の発散の対策として <a href="">Dedner et al. (2002)</a> で提案された、双曲型の発散クリーニング (hyperbolic divergence cleaning) についてまとめています。</p>
+
+<h2 id="原理">原理</h2>
+
+<p>理想的な MHD の場合、運動方程式は次のように書かれるのでした。</p>
+
+\[\frac{\partial}{\partial t} (\rho \mathbf{v}) + \nabla \cdot \left\{ \rho \mathbf{v} \mathbf{v} - \frac{1}{4\pi} \mathbf{B} \mathbf{B} + \left(P + \frac{B^2}{8\pi}\right) \mathbf{I} \right\} 
+= \mathbf{F} \tag{1}\]
+
+<p>\(\{\cdots \}\) の第二項の部分において</p>
+
+\[\nabla \cdot (\mathbf{B} \mathbf{B}) 
+= (\mathbf{B} \cdot \nabla) \mathbf{B} + (\nabla \cdot \mathbf{B}) \mathbf{B} \tag{2}\]
+
+<p>のように変形することができます。
+(2) 式の第一項は磁気張力を表します。
+マクスウェル方程式から、\(\nabla \cdot \mathbf{B} = 0\) から第二項はゼロとなる必要があります。
+しかし、数値計算を進めていくにつれて誤差が降り積り、\(\nabla \cdot \mathbf{B} \neq 0\) となると、磁場に沿った非物理的な力 \((\nabla \cdot \mathbf{B}) \mathbf{B}\) が発生することがわかります。
+磁気流体要素が不用意に磁力線方向に加速されてしまうため、負の密度や負の圧力が発生する原因となり、計算が停止する恐れがあります。<br />
+そこで、<a href="">Dedner et al. (2002)</a> では拘束条件 \(\nabla \cdot \mathbf{B} = 0\) を、一般化されたラグランジュ未定乗数 \(\psi\) を用いて時間発展方程式に結合させることを考案しました。
+具体的には、誘導方程式と拘束条件を、次のように書き換えます。</p>
+
+\[\frac{\partial \mathbf{B}}{\partial t} + \nabla \times (\mathbf{v} \times \mathbf{B}) + \nabla \psi 
+= \mathbf{0} \tag{3}\]
+
+\[\mathcal{D}(\psi) + \nabla \cdot \mathbf{B} 
+= 0 \tag{4}\]
+
+<p>ここで \(\mathcal{D}\) は、任意の線形微分演算子です。
+(3) 式の両辺の発散を取ると、\(\frac{\partial}{\partial t}\) と \(\nabla\) が可換であることを用いて</p>
+
+\[\frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) + \nabla^2 \psi 
+= 0 \tag{5}\]
+
+<p>を得ます。
+この両辺に線形微分演算子 \(\mathcal{D}\) を作用させれば</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\nabla \cdot \mathbf{B}) + \nabla^2 \mathcal{D} (\psi) 
+= 0 \tag{6}\]
+
+<p>も得ることができます。
+さらに (4) 式の両辺を時間偏微分すれば</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\psi) 
++ \frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) 
+= 0 \tag{7}\]
+
+<p>となり、(4) 式の両辺に \(\nabla^2\) を作用させれば</p>
+
+\[\nabla^2 \mathcal{D} (\psi) + \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{8}\]
+
+<p>となります。
+(6), (8) 式より</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{9}\]
+
+<p>さらに、(5), (7) 式より</p>
+
+\[\frac{\partial}{\partial t} \mathcal{D} (\psi) - \nabla^2 \psi 
+= 0 \tag{10}\]
+
+<p>とわかります。
+(9), (10) 式を比較すると、\(\psi\) と \(\nabla \cdot \mathbf{B}\) は、任意の \(\mathcal{D}\) に対して、同じ方程式を満たすことがわかります。
+よって、\(\psi = a \nabla \cdot \mathbf{B} \ (a: 適当な定数)\) のように書くことができ、\(\psi\) を通して \(\nabla \cdot \mathbf{B}\) をコントロールすることができることがわかります。</p>
+
+<h3 id="mathcald--0-の場合">\(\mathcal{D} = 0\) の場合</h3>
+
+<p>以降では、様々な形の \(\mathcal{D}\) について、個別に見ていきましょう。
+(9) 式から、\(\nabla \cdot \mathbf{B}\) は</p>
+
+\[\nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{11}\]
+
+<p>のように、磁場の発散が楕円型の方程式を満たすことがわかります。
+これはプロジェクション法と等価なものです。</p>
+
+<h3 id="mathcald--1c_p2-の場合">\(\mathcal{D} = 1/c_p^2\) の場合</h3>
+
+<p>この場合、(9) 式は</p>
+
+\[\frac{1}{c_p^2} \frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{12}\]
+
+<p>のように、放物型の方程式となります。
+これは拡散方程式であり、\(\nabla \cdot \mathbf{B}\) は拡散しつつ、減衰することがわかります。</p>
+
+<h3 id="mathcald--frac1c_h2-fracpartialpartial-t-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t}\) の場合</h3>
+
+<p>この場合、(9) 式は</p>
+
+\[\frac{1}{c_h^2} \frac{\partial^2}{\partial t^2} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{13}\]
+
+<p>のように、双曲型の方程式となります。
+これは波動方程式であり、\(\nabla \cdot \mathbf{B}\) の誤差は、減衰することなく速度 \(c_h\) で空間を伝播していきます。</p>
+
+<h3 id="mathcald--frac1c_h2-fracpartialpartial-t--frac1c_p2-の場合">\(\mathcal{D} = \frac{1}{c_h^2} \frac{\partial}{\partial t} + \frac{1}{c_p^2}\) の場合</h3>
+
+<p>これは上述の 2 つの考えを混合させたものです。
+このとき、(9) 式は</p>
+
+\[\frac{1}{c_h^2} \frac{\partial^2}{\partial t^2} (\nabla \cdot \mathbf{B}) + \frac{1}{c_p^2} \frac{\partial}{\partial t} (\nabla \cdot \mathbf{B}) - \nabla^2 (\nabla \cdot \mathbf{B}) 
+= 0 \tag{14}\]
+
+<p>のようになります。
+この場合、\(\nabla \cdot \mathbf{B}\) は、空間中を伝播しつつ、減衰していくような解となります。
+純粋な双曲型 (13) 式の場合、停留点 (流体の速度が \(v = 0\) となる領域) での \(\nabla \cdot \mathbf{B}\) 誤差がその領域にとどまり、消えることがありません。
+逆に、純粋な放物型 (12) 式の場合、局所的に拡散はしますが、伝播することがないため、やはり \(\nabla \cdot \mathbf{B}\) 誤差が特定の領域にとどまり続ける可能性があります (下図参照)。
+よって、<a href="">Dedner et al. (2002)</a> では、(14) 式を採用することを提案しました。</p>
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[] <a href="">Dedner et al., 2002, “Hyperbolic Divergence Cleaning for the MHD Equations”</a></p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+:ET

@@ -1,0 +1,50 @@
+I"a	
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#ハンブリーブラウントゥイス効果" id="markdown-toc-ハンブリーブラウントゥイス効果">ハンブリー・ブラウン・トゥイス効果</a>    <ol>
+      <li><a href="#直感的な理解" id="markdown-toc-直感的な理解">直感的な理解</a></li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="ハンブリーブラウントゥイス効果">ハンブリー・ブラウン・トゥイス効果</h1>
+
+<p>ここでは、光源や粒子源から放たれた光・粒子を 2 つの検出器で同時に観測した場合に、それぞれの強度のゆらぎに相関・反相関が現れる現象です。
+ここでは、この効果について勉強したことをまとめていきます。
+また、この効果を利用した干渉計による恒星の直径測定についても触れていきます。</p>
+
+<h2 id="直感的な理解">直感的な理解</h2>
+
+<p>次のような状況を考えましょう。</p>
+
+<p><img src="/assets/images/astroelec/hanbury_brown_twiss_01.png" alt="" /></p>
+
+<p>光源 1 からは振幅 \(\varphi_1\)、波数 \(k_1\)、角周波数 \(\omega_1\) の電磁波、光源 2 からは振幅 \(\varphi_2\)、波数 \(k_2\)、角周波数 \(\omega_2\) の電磁波が放射されているとします。</p>
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[]</p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+:ET

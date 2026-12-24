@@ -1,0 +1,272 @@
+I"0:
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#ハンブリーブラウントゥイス効果" id="markdown-toc-ハンブリーブラウントゥイス効果">ハンブリー・ブラウン・トゥイス効果</a>    <ol>
+      <li><a href="#2-つの光源の場合" id="markdown-toc-2-つの光源の場合">2 つの光源の場合</a></li>
+      <li><a href="#n-個の光源の場合" id="markdown-toc-n-個の光源の場合">N 個の光源の場合</a></li>
+      <li><a href="#光源が円盤上に分布している場合" id="markdown-toc-光源が円盤上に分布している場合">光源が円盤上に分布している場合</a></li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="ハンブリーブラウントゥイス効果">ハンブリー・ブラウン・トゥイス効果</h1>
+
+<p>ここでは、光源や粒子源から放たれた光・粒子を 2 つの検出器で同時に観測した場合に、それぞれの強度のゆらぎに相関・反相関が現れる現象です。
+ここでは、この効果について勉強したことをまとめていきます。
+また、この効果を利用した干渉計による恒星の直径測定についても触れていきます。</p>
+
+<h2 id="2-つの光源の場合">2 つの光源の場合</h2>
+
+<p>次のような状況を考えましょう。</p>
+
+<p><img src="/assets/images/astroelec/hanbury_brown_twiss_01.png" alt="" /></p>
+
+<p>光源 1 からは振幅 \(a_1\)、波数 \(k_1\)、角周波数 \(\omega_1\) の電磁波、光源 2 からは振幅 \(a_2\)、波数 \(k_2\)、角周波数 \(\omega_2\) の電磁波が放射されているとします。</p>
+
+\[\left\{ \begin{array}{l}
+\varphi_1 = a_1 e^{i(k_1 x - \omega_1 t)} \\
+\varphi_2 = a_2 e^{i(k_2 x - \omega_2 t)} 
+\end{array} \right. \tag{1}\]
+
+<p>そこから遠く離れた場所に検出器 A, B を設置し、2 つの光源からくる電磁波を観測します。
+光源 1 と検出器 A, B との距離をそれぞれ \(L_{1A}, L_{1B}\)、光源 2 と検出器 A, B との距離をそれぞれ \(L_{2A}, L_{2B}\) とします。
+すると、検出器 A が観測する電磁波強度は</p>
+
+\[\begin{align}
+S_A 
+&amp;= \vert \varphi_1 + \varphi_2 \vert^2 
+= \vert a_1 e^{i(k_1 L_{1A} - \omega_1 t)} + a_2 e^{i(k_2 L_{2A} - \omega_2 t)} \vert^2 \notag \\
+&amp;= (a_1 e^{i(k_1 L_{1A} - \omega_1 t)} + a_2 e^{i(k_2 L_{2A} - \omega_2 t)}) (a_1 e^{-i(k_1 L_{1A} - \omega_1 t)} + a_2 e^{-i(k_2 L_{2A} - \omega_2 t)}) \notag \\
+&amp;= a_1^2 + a_2^2 + a_1 a_2 e^{i(k_1 L_{1A} - \omega_1 t)}e^{-i(k_2 L_{2A} - \omega_2 t)} + a_1 a_2 e^{-i(k_1 L_{1A} - \omega_1 t)} e^{i(k_2 L_{2A} - \omega_2 t)} \notag \\
+&amp;= a_1^2 + a_2^2 + 2 a_1 a_2 \cos (\alpha_A - \Delta \omega t)  \tag{2}
+\end{align}\]
+
+<p>のようになります。
+途中、\(\alpha_A = k_1 L_{1A} - k_2 L_{2A}, \Delta \omega = \omega_1 - \omega_2\) としました。
+長時間平均を取ると</p>
+
+\[\langle S_A \rangle 
+= I, \quad (I = a_1^2 + a_2^2) \tag{3}\]
+
+<p>となります。
+同様に、検出器 B が観測する電磁波強度は</p>
+
+\[S_B 
+= I + 2 a_1 a_2 \cos (\alpha_B - \Delta \omega t ) \tag{4}\]
+
+<p>となります。
+こちらも途中、\(\alpha_B = k_1 L_{1B} - k_2 L_{2B}\) としました。
+この長時間平均も、先ほどと同様に</p>
+
+\[\langle S_B \rangle 
+= I \tag{5}\]
+
+<p>となります。<br />
+次に、二つの検出器で観測された電磁波強度の相関 \(S_A S_B\) を計算してみましょう。</p>
+
+\[\begin{align}
+S_A S_B 
+&amp;= \{ I + a_1 a_2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)})\} \{ I + a_1 a_2 (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) \} \notag \\
+&amp;= I^2 + I a_1 a_2 (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) + I a_1 a_2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)}) \notag \\
+&amp; \qquad + a_1^2 a_2^2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)}) (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) \notag \\
+&amp;= I^2 + I a_1 a_2 (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) + I a_1 a_2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)}) \notag \\
+&amp; \qquad + a_1^2 a_2^2 (e^{i(\alpha_A + \alpha_B - 2 \Delta \omega t)} + e^{i(\alpha_A - \alpha_B)} + e^{-i(\alpha_A - \alpha_B)} + e^{-i(\alpha_A + \alpha_B - 2 \Delta \omega t)}) \tag{6}
+\end{align}\]
+
+<p>長時間平均を取ると、\(e^{i\Delta \omega t}\) などの項は結局ゼロになるので</p>
+
+\[\begin{align}
+\langle S_A S_B \rangle 
+&amp;= I^2 + a_1^2 a_2^2 (e^{i(\alpha_A - \alpha_B)} + e^{-i(\alpha_A - \alpha_B)})
+= I^2 + 2 a_1^2 a_2^2 \cos(\alpha_A - \alpha_B) \notag \\
+&amp;= I^2 + 2 a_1^2 a_2^2 \cos\{k_1(L_{1A} - L_{1B}) - k_2 (L_{2A} - L_{2B})\} \tag{7}
+\end{align}\]
+
+<p>以上より</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \frac{2 a_1^2 a_2^2}{I^2} \cos\{k_1(L_{1A} - L_{1B}) - k_2 (L_{2A} - L_{2B})\} \tag{8}\]
+
+<p>光源 1, 2 は検出器 A, B から遠く離れているため、\(L_{1A} - L_{1B}, L_{2A} - L_{2B} \approx 0\) と近似できるとすると</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+\approx 1 + \frac{2 a_1^2 a_2^2}{I^2} \tag{9}\]
+
+<p>のようになります。
+2 つの検出器で別々に電磁波を検出した場合の強度を掛け合わせたよりも、2 つの検出器で検出した電磁波の相関の方が、常に大きいことがわかります。</p>
+
+<h2 id="n-個の光源の場合">N 個の光源の場合</h2>
+
+<p>次に、光源が \(N\) 個の場合について考えましょう。
+ただし、\(N\) 個の光源はあるコンパクトな領域内にのみ存在するとします。
+そしてこれらは一様な構造をしているため、各点から出てくる電磁波は全て同じ振幅 \(a\) と波数 \(k\) であるとします。
+\(N\) 個の点それぞれから飛来する電磁波を観測する場合、検出器 A, B が観測する電磁波強度は、(3) 式より</p>
+
+\[\langle S_A \rangle 
+= a_1^2 + a_2^2 + \cdots + a_N^2 
+= N a^2 \tag{10}\]
+
+\[\langle S_B \rangle 
+= N a^2 \tag{11}\]
+
+<p>です。
+同様に (7) 式から、検出器 A, B が観測する電磁波強度の相関は</p>
+
+\[\begin{align}
+\langle S_A S_B \rangle 
+&amp;= (a_1^2 + a_2^2 + \cdots + a_N^2)^2 \notag \\
+&amp; \qquad + 2 a_1^2 a_2^2 \cos \{k (L_{1A} - L_{1B} - L_{2A} + L_{2B})\} \notag \\
+&amp; \qquad + 2 a_1^2 a_2^3 \cos \{k (L_{1A} - L_{1B} - L_{3A} + L_{3B})\} + \cdots \notag \\
+&amp; \qquad + 2 a_{N-1}^2 a_N^2 \cos \{k (L_{N-1, A} - L_{N-1, B} - L_{N, A} + L_{N, B})\} \notag \\
+&amp;= N^2 a^4 + 2 a^4 \sum_{i&gt;j} \cos \{k (L_{iA} - L_{iB} - L_{jA} + L_{jB})\} \tag{12}
+\end{align}\]
+
+<p>であり、これを規格化すると</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \frac{2}{N^2} \sum_{i&gt;j} \cos \{k (L_{iA} - L_{iB} - L_{jA} + L_{jB})\} \tag{13}\]
+
+<p>を得ます。
+この式において \(N = 2\) (すなわち \(i=1, j=2\) のみを考えた場合) としたものと、(8) 式において \(a_1 = a_2 = a, k_1 = k_2 = k\) としたものは一致することがわかります。
+ここで、これらの光源は無限遠に存在し、点 \(i\) から検出器 A, B までの光路は平行であるとしましょう。
+検出器 A から B に向かう基線ベクトルを \(\mathbf{b}\) (\(b = \vert \mathbf{b} \vert\) は検出器 A と検出器 B 間の距離) とし、さらに検出器 A, B から円盤上の点 \(i\) のほうを向く単位ベクトルを \(\mathbf{s}_i\) とします。</p>
+
+<p><img src="/assets/images/astroelec/hanbury_brown_twiss_02.png" alt="" /></p>
+
+<p>すると光路差は</p>
+
+\[L_{iA} - L_{iB} 
+= \mathbf{s}_i \cdot \mathbf{b}, \quad L_{jA} - L_{jB} 
+= \mathbf{s}_j \cdot \mathbf{b} \tag{14}\]
+
+<p>のように書くことができます。
+よって、(13) 式は</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \frac{2}{N^2} \sum_{i&lt;j} \cos \{k (\mathbf{s}_i - \mathbf{s}_j) \cdot \mathbf{b} \} \tag{15}\]
+
+<p>となります。
+さらに、光源たちが無限遠に存在することから、\(\vert \mathbf{s}_i - \mathbf{s}_j \vert = \theta_i - \theta_j \ll 1\) のように視差で表すことができ、\(\mathbf{s}_i - \mathbf{s}_j \parallel \mathbf{b}\) であるとすれば</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \frac{2}{N^2} \sum_{i&gt;j} \cos \{k (\theta_i - \theta_j) b \} \tag{16}\]
+
+<p>のようになります。
+後の計算のために、(16) 式の \(\sum_{i&gt;j}\) を \(\sum_i \sum_j\) に書き換えることにしましょう。
+するとコサインの偶関数性 \(\cos \{k (\theta_i - \theta_j) b \} = \cos \{k (\theta_j - \theta_i) b \}\) であることと、\(i=j\) のときは \(\cos 0 = 1\) となることより</p>
+
+\[\sum_{i=1}^N \sum_{j = 1}^N \cos \{k (\theta_i - \theta_j) b \} 
+= 2 \sum_{i&lt;j} \cos \{k (\theta_i - \theta_j) b \} + N \tag{17}\]
+
+<p>となります。
+よって</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \frac{1}{N^2} \left[ \sum_{i=1}^N \sum_{j = 1}^N \cos \{k (\theta_i - \theta_j) b \} - N \right] \tag{18}\]
+
+<p>コサインの加法定理より</p>
+
+\[\cos\{k(\theta_i - \theta_j) b\} 
+= \cos kb \theta_i \cos kb \theta_j  - \sin kb \theta_i  \sin kb \theta_j \tag{19}\]
+
+<p>のように \(\theta_i, \theta_j\) を分離すると</p>
+
+\[\begin{align}
+\sum_{i=1}^N \sum_{j = 1}^N \cos \{k (\theta_i - \theta_j) b \} 
+&amp;= \sum_{i=1}^N \sum_{j = 1}^N (\cos kb \theta_i \cos kb \theta_j - \sin kb \theta_i \sin kb \theta_j) \notag \\
+&amp;= \sum_{i=1}^N \cos kb \theta_i \sum_{j = 1}^N \cos kb \theta_j - \sum_{i=1}^N \sin kb \theta_i \sum_{j=1}^N \sin kb \theta_j \notag \\
+&amp;= \left( \sum_{i=1}^N \cos kb \theta_i \right)^2 - \left( \sum_{i=1}^N \sin kb \theta_i \right)^2 \tag{20}
+\end{align}\]
+
+<p>のように整理することができます。
+以上から</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \left( \frac{1}{N} \sum_{i=1}^N \cos kb \theta_i \right)^2 - \left( \frac{1}{N} \sum_{i=1}^N \sin kb \theta_i \right)^2 - \frac{1}{N} \tag{21}\]
+
+<p>のようになります。
+もし \(N \rightarrow \infty\) の場合、\(\left( \frac{1}{N} \cos (\cdots) \right)\) の部分は、全ての光源についての平均値と見ることができます。
+よって</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \overline{\cos kb \theta}^2 - \overline{\sin kb \theta}^2 \tag{22}\]
+
+<p>のように書くことができます。
+ここで、長時間平均 \(\langle \cdots \rangle\) と区別するために、光源の空間的な分布による平均を \(\overline{\cdots}\) のように表記しました。</p>
+
+<h2 id="光源が円盤上に分布している場合">光源が円盤上に分布している場合</h2>
+
+<p>ここまで扱ってきた \(N\) 個の光源では、その分布の仕方までは特に指定していませんでした。
+ここからは簡単のため、これらの光源が円盤上に分布しているとしましょう。
+そして検出器 A, B は、円盤の中心方向を向いているものとします。</p>
+
+<p><img src="/assets/images/astroelec/hanbury_brown_twiss_03.png" alt="" /></p>
+
+<p>この場合、円盤の対称性から \(\overline{\sin kb \theta} = 0\) となります。
+よって</p>
+
+\[\frac{\langle S_A S_B \rangle}{\langle S_A \rangle \langle S_B \rangle} 
+= 1 + \overline{\cos kb \theta}^2 \tag{23}\]
+
+<p>のように、\(\cos k b \theta\) の平均値部分のみを計算すれば良いことがわかります。
+円盤上の平均は、円盤全体で積分し、その面積で割ることで計算できます。
+ここで注意したいのは、\(\theta\) の意味です。
+これは、元々は基線ベクトル \(\mathbf{b}\) から測った角度であるため、この \(\theta\) を座標とした円盤上で積分を行う必要があります。
+具体的には、基線方向を横向きに取り、円盤上の帯領域を考えることで、積分を実行しましょう (下図参照)。</p>
+
+<p><img src="/assets/images/astroelec/hanbury_brown_twiss_04.png" alt="" /></p>
+
+<p>見かけの半径を \(\rho\) とすると、コサインの平均値を求めるための積分は</p>
+
+\[\overline{\cos kb \theta} 
+= \frac{1}{\pi \rho^2} \int_{-\rho}^\rho 2 \cos kb \theta \sqrt{\rho^2 - \theta^2} d\theta \tag{24}\]
+
+<p>さらに積分を実行するために、\(\theta = \rho \sin \varphi, X = k b \rho\) のように置換すると</p>
+
+\[\overline{\cos kb \theta} 
+= \frac{2}{\pi} \int_{-\pi/2}^{\pi/2} \cos (X\sin\varphi) \sqrt{1-\sin^2 \varphi} \cos \varphi d\varphi
+= \frac{2}{\pi} \int_{-\pi/2}^{\pi/2} \cos^2 \varphi \cos (X\sin\varphi) d\varphi \tag{25}\]
+
+<p>\(\frac{d}{d\varphi} \sin (X \sin \varphi) = X \cos\varphi \cos(X \sin\varphi)\) であることを用い、部分積分を行うと</p>
+
+\[\begin{align}
+\overline{\cos kb \theta} 
+&amp;= \frac{2}{\pi} \int_{-\pi/2}^{\pi/2} \cos^2 \varphi \cos (X\sin\varphi) d\varphi \notag \\
+&amp;= \frac{2}{\pi} \left\{ \left[ \frac{1}{X}\cos \varphi \sin (X \sin \varphi) \right]_{-\pi/2}^{\pi/2} - \frac{1}{X} \int_{-\pi/2}^{\pi/2} (-\sin \varphi) \sin(X \sin \varphi) d\varphi \right\} \notag \\
+&amp;= \frac{2}{\pi X} \int_{-\pi/2}^{\pi/2} \sin \varphi \sin(X \sin \varphi) d\varphi \tag{26}
+\end{align}\]
+
+<p>のようになります。
+ここで<a href="/math/bessel#ベッセル関数の積分表示">ベッセル関数の積分表示</a>より</p>
+
+\[J_1 (X) 
+= \frac{1}{\pi} \int_0^\pi \cos(\varphi - X \sin\varphi) d\varphi 
+=\]
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[]</p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+:ET

@@ -1,0 +1,105 @@
+I"
+<details open="">
+  <summary class="text-delta">
+    Table of contents
+  </summary>
+<ol id="markdown-toc">
+  <li><a href="#ハンブリーブラウントゥイス効果" id="markdown-toc-ハンブリーブラウントゥイス効果">ハンブリー・ブラウン・トゥイス効果</a>    <ol>
+      <li><a href="#直感的な理解" id="markdown-toc-直感的な理解">直感的な理解</a></li>
+      <li><a href="#参考文献" id="markdown-toc-参考文献">参考文献</a></li>
+    </ol>
+  </li>
+</ol>
+
+</details>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+<h1 id="ハンブリーブラウントゥイス効果">ハンブリー・ブラウン・トゥイス効果</h1>
+
+<p>ここでは、光源や粒子源から放たれた光・粒子を 2 つの検出器で同時に観測した場合に、それぞれの強度のゆらぎに相関・反相関が現れる現象です。
+ここでは、この効果について勉強したことをまとめていきます。
+また、この効果を利用した干渉計による恒星の直径測定についても触れていきます。</p>
+
+<h2 id="直感的な理解">直感的な理解</h2>
+
+<p>次のような状況を考えましょう。</p>
+
+<p><img src="/assets/images/astroelec/hanbury_brown_twiss_01.png" alt="" /></p>
+
+<p>光源 1 からは振幅 \(a_1\)、波数 \(k_1\)、角周波数 \(\omega_1\) の電磁波、光源 2 からは振幅 \(a_2\)、波数 \(k_2\)、角周波数 \(\omega_2\) の電磁波が放射されているとします。</p>
+
+\[\left\{ \begin{array}{l}
+\varphi_1 = a_1 e^{i(k_1 x - \omega_1 t)} \\
+\varphi_2 = a_2 e^{i(k_2 x - \omega_2 t)} 
+\end{array} \right. \tag{1}\]
+
+<p>そこから遠く離れた場所に検出器 A, B を設置し、2 つの光源からくる電磁波を観測します。
+光源 1 と検出器 A, B との距離をそれぞれ \(L_{1A}, L_{1B}\)、光源 2 と検出器 A, B との距離をそれぞれ \(L_{2A}, L_{2B}\) とします。
+すると、検出器 A が観測する電磁波強度は</p>
+
+\[\begin{align}
+S_A 
+&amp;= \vert \varphi_1 + \varphi_2 \vert^2 
+= \vert a_1 e^{i(k_1 L_{1A} - \omega_1 t)} + a_2 e^{i(k_2 L_{2A} - \omega_2 t)} \vert^2 \notag \\
+&amp;= (a_1 e^{i(k_1 L_{1A} - \omega_1 t)} + a_2 e^{i(k_2 L_{2A} - \omega_2 t)}) (a_1 e^{-i(k_1 L_{1A} - \omega_1 t)} + a_2 e^{-i(k_2 L_{2A} - \omega_2 t)}) \notag \\
+&amp;= a_1^2 + a_2^2 + a_1 a_2 e^{i(k_1 L_{1A} - \omega_1 t)}e^{-i(k_2 L_{2A} - \omega_2 t)} + a_1 a_2 e^{-i(k_1 L_{1A} - \omega_1 t)} e^{i(k_2 L_{2A} - \omega_2 t)} \notag \\
+&amp;= a_1^2 + a_2^2 + 2 a_1 a_2 \cos (\alpha_A - \Delta \omega t)  \tag{2}
+\end{align}\]
+
+<p>のようになります。
+途中、\(\alpha_A = k_1 L_{1A} - k_2 L_{2A}, \Delta \omega = \omega_1 - \omega_2\) としました。
+長時間平均を取ると</p>
+
+\[\langle S_A \rangle 
+= I, \quad (I = a_1^2 + a_2^2) \tag{3}\]
+
+<p>となります。
+同様に、検出器 B が観測する電磁波強度は</p>
+
+\[S_B 
+= I + 2 a_1 a_2 \cos (\alpha_B - \Delta \omega t ) \tag{4}\]
+
+<p>となります。
+こちらも途中、\(\alpha_B = k_1 L_{1B} - k_2 L_{2B}\) としました。
+この長時間平均も、先ほどと同様に</p>
+
+\[\langle S_B \rangle 
+= I \tag{5}\]
+
+<p>となります。<br />
+次に、二つの検出器で観測された電磁波強度の相関 \(S_A S_B\) を計算してみましょう。</p>
+
+\[\begin{align}
+S_A S_B 
+&amp;= \{ I + a_1 a_2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)})\} \{ I + a_1 a_2 (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) \} \notag \\
+&amp;= I^2 + I a_1 a_2 (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) + I a_1 a_2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)}) \notag \\
+&amp; \qquad + a_1^2 a_2^2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)}) (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) \notag \\
+&amp;= I^2 + I a_1 a_2 (e^{i(\alpha_B - \Delta \omega t)} + e^{-i(\alpha_B - \Delta \omega t)}) + I a_1 a_2 (e^{i(\alpha_A - \Delta \omega t)} + e^{-i(\alpha_A - \Delta \omega t)}) \notag \\
+&amp; \qquad + a_1^2 a_2^2 (e^{i(\alpha_A + \alpha_B - 2 \Delta \omega t)} + e^{i(\alpha_A - \alpha_B)} + e^{-i(\alpha_A - \alpha_B)} + e^{-i(\alpha_A + \alpha_B - 2 \Delta \omega t)}) \tag{6}
+\end{align}\]
+
+<p>長時間平均を取ると、\(e^{i\Delta \omega t}\) などの項は結局ゼロになるので</p>
+
+\[\langle S_A S_B \rangle 
+= I^2 + 2 a_1^2 a_2^2 \cos(\alpha_A - \alpha_B) \tag{7}\]
+
+<h2 id="参考文献">参考文献</h2>
+
+<p>[]</p>
+
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9131160172347693" crossorigin="anonymous"></script>
+
+<!-- for_jekyll -->
+<p><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9131160172347693" data-ad-slot="3528582902" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></p>
+
+:ET
